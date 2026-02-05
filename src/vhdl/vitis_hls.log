@@ -1,0 +1,1373 @@
+INFO: [HLS 200-10] Running 'D:/Xilinx/Vitis_HLS/2021.1/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'danin' on host 'desktop-vkrmbr2' (Windows NT_amd64 version 6.2) on Thu Jan 15 16:02:31 +0700 2026
+INFO: [HLS 200-10] In directory 'E:/FPGA_AI'
+Sourcing Tcl script 'E:/FPGA_AI/mnist_hls/solution1/csynth.tcl'
+INFO: [HLS 200-1510] Running: open_project mnist_hls 
+INFO: [HLS 200-10] Opening project 'E:/FPGA_AI/mnist_hls'.
+INFO: [HLS 200-1510] Running: set_top nn_inference 
+INFO: [HLS 200-1510] Running: add_files matmul.hpp 
+INFO: [HLS 200-10] Adding design file 'matmul.hpp' to the project
+INFO: [HLS 200-1510] Running: add_files matmul.cpp 
+INFO: [HLS 200-10] Adding design file 'matmul.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb matmul_tb.cpp -cflags -Wno-unknown-pragmas -csimflags -Wno-unknown-pragmas 
+INFO: [HLS 200-10] Adding test bench file 'matmul_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution solution1 -flow_target vivado 
+INFO: [HLS 200-10] Opening solution 'E:/FPGA_AI/mnist_hls/solution1'.
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-1505.html
+INFO: [HLS 200-1464] Running solution command: config_export -version=1.0.0
+INFO: [HLS 200-1464] Running solution command: config_export -format=ip_catalog
+INFO: [HLS 200-1464] Running solution command: config_export -output=E:/FPGA_AI/FPGA_AI/nn_inference.zip
+INFO: [HLS 200-1464] Running solution command: config_export -rtl=verilog
+INFO: [HLS 200-1510] Running: set_part xc7z020-clg400-1 
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [HLS 200-1510] Running: config_export -format ip_catalog -output E:/FPGA_AI/FPGA_AI/nn_inference.zip -rtl verilog -version 1.0.0 
+INFO: [HLS 200-1510] Running: set_directive_top -name nn_inference nn_inference 
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.075 seconds; current allocated memory: 1.098 GB.
+INFO: [HLS 200-10] Analyzing design file 'matmul.cpp' ... 
+WARNING: [HLS 207-5301] unused parameter 'print': D:/Xilinx/Vitis_HLS/2021.1/common/technology/autopilot\ap_int_base.h:792:16
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 4.062 seconds; current allocated memory: 234.619 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 214-279] Initial Interval estimation mode is set into default.
+INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-186] Unrolling loop 'col' (matmul.cpp:6:10) in function 'hwmm_layer1' completely with a factor of 32 (matmul.cpp:5:0)
+INFO: [HLS 214-178] Inlining function 'hw_act_layer1(float (*) [32], float (*) [32])' into 'nn_inference(float*)' (matmul.cpp:109:0)
+INFO: [HLS 214-178] Inlining function 'hwmm_layer2(float (*) [32], float const (*) [16], float (*) [16])' into 'nn_inference(float*)' (matmul.cpp:109:0)
+INFO: [HLS 214-178] Inlining function 'hw_act_layer2(float (*) [16], float (*) [16])' into 'nn_inference(float*)' (matmul.cpp:109:0)
+INFO: [HLS 214-178] Inlining function 'hwmm_layer3(float (*) [16], float const (*) [10], float (*) [10])' into 'nn_inference(float*)' (matmul.cpp:109:0)
+INFO: [HLS 214-178] Inlining function 'hw_act_layer3(float (*) [10], int&)' into 'nn_inference(float*)' (matmul.cpp:109:0)
+INFO: [HLS 214-270] Starting automatic array partition analysis...
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 4.736 seconds; current allocated memory: 238.365 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.071 seconds; current allocated memory: 238.366 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.342 seconds; current allocated memory: 241.592 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.248 seconds; current allocated memory: 240.288 MB.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'prod' (matmul.cpp:8) in function 'hwmm_layer1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'Loop-2' in function 'nn_inference' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'Loop-3' in function 'nn_inference' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'Loop-4' in function 'nn_inference' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'loop1' (matmul.cpp:63) in function 'nn_inference' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'col' (matmul.cpp:27) in function 'nn_inference' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'loop1' (matmul.cpp:78) in function 'nn_inference' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'col' (matmul.cpp:47) in function 'nn_inference' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'loop1' (matmul.cpp:93) in function 'nn_inference' automatically.
+INFO: [XFORM 203-502] Unrolling all sub-loops inside loop 'col' (matmul.cpp:27) in function 'nn_inference' for pipelining.
+INFO: [XFORM 203-502] Unrolling all sub-loops inside loop 'col' (matmul.cpp:47) in function 'nn_inference' for pipelining.
+INFO: [HLS 200-489] Unrolling loop 'prod' (matmul.cpp:27) in function 'nn_inference' completely with a factor of 32.
+INFO: [HLS 200-489] Unrolling loop 'prod' (matmul.cpp:47) in function 'nn_inference' completely with a factor of 16.
+INFO: [XFORM 203-102] Partitioning array 'temp_output' (matmul.cpp:112) in dimension 1 automatically.
+INFO: [XFORM 203-102] Partitioning array 'temp_output2' (matmul.cpp:113) in dimension 1 automatically.
+INFO: [XFORM 203-102] Partitioning array 'temp_output3' (matmul.cpp:114) in dimension 1 automatically.
+INFO: [XFORM 203-102] Partitioning array 'weights::layer3_weights' in dimension 1 automatically.
+INFO: [XFORM 203-102] Partitioning array 'weights::layer2_weights' in dimension 1 automatically.
+INFO: [XFORM 203-102] Partitioning array 'weights::layer1_weights' in dimension 2 automatically.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.435 seconds; current allocated memory: 262.633 MB.
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output[0]' (matmul.cpp:112:8)
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output2[0]' (matmul.cpp:113:8)
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output3[0]' (matmul.cpp:114:8)
+INFO: [HLS 200-472] Inferring partial write operation for 'output.0' (matmul.cpp:14:20)
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output[0]' 
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output2[0]' 
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output3[0]' 
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output[0]' (matmul.cpp:66:17)
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output2[0]' (matmul.cpp:33:20)
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output2[0]' (matmul.cpp:81:17)
+INFO: [HLS 200-472] Inferring partial write operation for 'temp_output3[0]' (matmul.cpp:53:20)
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.759 seconds; current allocated memory: 653.075 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'nn_inference' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'Loop 1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'Loop 1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.613 seconds; current allocated memory: 653.673 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.234 seconds; current allocated memory: 653.761 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'Loop 1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'Loop 1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.313 seconds; current allocated memory: 653.851 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 653.917 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'Loop 1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'Loop 1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.282 seconds; current allocated memory: 654.007 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.229 seconds; current allocated memory: 654.073 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.389 seconds; current allocated memory: 654.212 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 654.352 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod4' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_2_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_2_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod4' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_2_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_2_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod4' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_2_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_2_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod4' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_2_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_2_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.438 seconds; current allocated memory: 654.462 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.249 seconds; current allocated memory: 654.602 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod5' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_4_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_4_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod5' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_4_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_4_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod5' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_4_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_4_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod5' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_4_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_4_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.459 seconds; current allocated memory: 654.711 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.232 seconds; current allocated memory: 654.909 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod6' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_4', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod6' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_4', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod6' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_4', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod6' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_4', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.482 seconds; current allocated memory: 655.018 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.255 seconds; current allocated memory: 655.158 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod7' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_3', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod7' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_3', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod7' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_3', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod7' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_3', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.48 seconds; current allocated memory: 655.268 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.266 seconds; current allocated memory: 655.437 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod8' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_2', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod8' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_2', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod8' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_2', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod8' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_2', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.442 seconds; current allocated memory: 655.547 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.266 seconds; current allocated memory: 655.686 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod9' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_1', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod9' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_1', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod9' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_1', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod9' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_1', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.446 seconds; current allocated memory: 655.796 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.252 seconds; current allocated memory: 655.964 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod10' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_14_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_14_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod10' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_14_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_14_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod10' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_14_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_14_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod10' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_14_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_14_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.473 seconds; current allocated memory: 656.103 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.251 seconds; current allocated memory: 656.243 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod11' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_16_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_16_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod11' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_16_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_16_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod11' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_16_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_16_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod11' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_16_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_16_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.457 seconds; current allocated memory: 656.353 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.267 seconds; current allocated memory: 656.492 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod12' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_18_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_18_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod12' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_18_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_18_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod12' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_18_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_18_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod12' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_18_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_18_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.44 seconds; current allocated memory: 656.631 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.268 seconds; current allocated memory: 656.771 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod13' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_20_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_20_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod13' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_20_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_20_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod13' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_20_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_20_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod13' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_20_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_20_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.492 seconds; current allocated memory: 656.881 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.249 seconds; current allocated memory: 657.049 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod14' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod14' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_22_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_22_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod14' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_22_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_22_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod14' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_22_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_22_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod14' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_22_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_22_load', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.485 seconds; current allocated memory: 657.159 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.266 seconds; current allocated memory: 657.328 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod15' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod15' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_24', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod15' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_24', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod15' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_24', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod15' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_24', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.475 seconds; current allocated memory: 657.438 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.275 seconds; current allocated memory: 657.577 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod16' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod16' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_23', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod16' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_23', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod16' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_23', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod16' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_23', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.486 seconds; current allocated memory: 657.687 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.272 seconds; current allocated memory: 657.856 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod17' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod17' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_22', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod17' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_22', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod17' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_22', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod17' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_22', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.493 seconds; current allocated memory: 657.994 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.262 seconds; current allocated memory: 658.134 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod18' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod18' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_21', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod18' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_21', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod18' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_21', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod18' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_21', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.532 seconds; current allocated memory: 658.244 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.282 seconds; current allocated memory: 658.384 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod19' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod19' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_20', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod19' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_20', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod19' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_20', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod19' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_20', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.476 seconds; current allocated memory: 658.523 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.292 seconds; current allocated memory: 658.662 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod20' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod20' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_19', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod20' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_19', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod20' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_19', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod20' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_19', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.533 seconds; current allocated memory: 658.772 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.281 seconds; current allocated memory: 658.912 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod21' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod21' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_18', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod21' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_18', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod21' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_18', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod21' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_18', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.489 seconds; current allocated memory: 659.079 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.29 seconds; current allocated memory: 659.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod22' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod22' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_17', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod22' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_17', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod22' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_17', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod22' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_17', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.563 seconds; current allocated memory: 659.329 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.291 seconds; current allocated memory: 659.468 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod23' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod23' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_16', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod23' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_16', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod23' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_16', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod23' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_16', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.556 seconds; current allocated memory: 659.578 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.286 seconds; current allocated memory: 659.747 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod24' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod24' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_15', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod24' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_15', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod24' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_15', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod24' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_15', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.501 seconds; current allocated memory: 659.857 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.288 seconds; current allocated memory: 660.025 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod25' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod25' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_14', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod25' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_14', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod25' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_14', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod25' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_14', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.552 seconds; current allocated memory: 660.135 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.305 seconds; current allocated memory: 660.304 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod26' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod26' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_13', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod26' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_13', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod26' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_13', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod26' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_13', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.54 seconds; current allocated memory: 660.414 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.273 seconds; current allocated memory: 660.553 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod27' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod27' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_12', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod27' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_12', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod27' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_12', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod27' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_12', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.513 seconds; current allocated memory: 660.663 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.311 seconds; current allocated memory: 660.803 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod28' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod28' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_11', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod28' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_11', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod28' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_11', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod28' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_11', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.574 seconds; current allocated memory: 660.942 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.306 seconds; current allocated memory: 661.110 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod29' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod29' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_10', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod29' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_10', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod29' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_10', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod29' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_10', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.572 seconds; current allocated memory: 661.220 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.297 seconds; current allocated memory: 661.360 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod30' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod30' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_9', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod30' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_9', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod30' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_9', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod30' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_9', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.539 seconds; current allocated memory: 661.499 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.301 seconds; current allocated memory: 661.646 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod31' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod31' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_8', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod31' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_8', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod31' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_8', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod31' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_8', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.569 seconds; current allocated memory: 661.756 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.319 seconds; current allocated memory: 661.896 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod32' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod32' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_7', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod32' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_7', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod32' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_7', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod32' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_7', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.558 seconds; current allocated memory: 662.034 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.29 seconds; current allocated memory: 662.203 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod33' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod33' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_6', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod33' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_6', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod33' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_6', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod33' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_6', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.58 seconds; current allocated memory: 662.313 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.328 seconds; current allocated memory: 662.452 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1_Pipeline_prod34' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'prod'.
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod34' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_5', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod34' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_5', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod34' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_5', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'hwmm_layer1_Pipeline_prod34' (loop 'prod'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 0) between 'store' operation ('sum_write_ln12', matmul.cpp:12) of variable 'sum', matmul.cpp:12 on local variable 'sum' and 'load' operation ('sum_load_5', matmul.cpp:12) on local variable 'sum'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 5, Depth = 12, loop 'prod'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.598 seconds; current allocated memory: 662.562 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.275 seconds; current allocated memory: 662.731 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hwmm_layer1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.372 seconds; current allocated memory: 663.174 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.504 seconds; current allocated memory: 663.790 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_loop1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 5, loop 'loop1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.722 seconds; current allocated memory: 663.919 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.291 seconds; current allocated memory: 664.026 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_col' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'col'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 167, loop 'col'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.646 seconds; current allocated memory: 664.906 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.829 seconds; current allocated memory: 666.490 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_loop11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 5, loop 'loop1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.77 seconds; current allocated memory: 666.589 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.286 seconds; current allocated memory: 666.697 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_col2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'col'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 87, loop 'col'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.456 seconds; current allocated memory: 667.186 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.557 seconds; current allocated memory: 668.000 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference_Pipeline_loop13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop1'.
+WARNING: [HLS 200-880] The II Violation in module 'nn_inference_Pipeline_loop13' (loop 'loop1'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('max_val_write_ln97', matmul.cpp:97) of variable 'max_val', matmul.cpp:97 on local variable 'max_val' and 'load' operation ('max_val_load', matmul.cpp:97) on local variable 'max_val'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.1;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 2, Depth = 5, loop 'loop1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.551 seconds; current allocated memory: 668.135 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.245 seconds; current allocated memory: 668.291 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'nn_inference' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.309 seconds; current allocated memory: 668.655 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.536 seconds; current allocated memory: 669.348 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.945 seconds; current allocated memory: 669.612 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.34 seconds; current allocated memory: 670.096 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.29 seconds; current allocated memory: 670.520 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.582 seconds; current allocated memory: 671.229 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod4' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.447 seconds; current allocated memory: 672.114 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod5' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.449 seconds; current allocated memory: 673.059 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod6' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod6'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.5 seconds; current allocated memory: 673.947 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod7' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.459 seconds; current allocated memory: 674.865 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod8' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod8'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.472 seconds; current allocated memory: 675.783 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod9' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod9'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.436 seconds; current allocated memory: 676.701 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod10' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod10'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.432 seconds; current allocated memory: 677.592 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod11' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod11'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.434 seconds; current allocated memory: 678.514 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod12' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod12' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod12'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.434 seconds; current allocated memory: 679.442 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod13' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod13'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.448 seconds; current allocated memory: 680.335 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod14' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod14' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod14'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.49 seconds; current allocated memory: 681.286 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod15' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod15' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod15'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.473 seconds; current allocated memory: 682.181 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod16' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod16' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod16'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.364 seconds; current allocated memory: 683.105 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod17' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod17' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod17'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.381 seconds; current allocated memory: 684.030 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod18' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod18' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod18'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.39 seconds; current allocated memory: 684.928 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod19' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod19' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod19'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.399 seconds; current allocated memory: 685.914 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod20' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod20' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod20'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.497 seconds; current allocated memory: 686.828 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod21' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod21' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod21'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.469 seconds; current allocated memory: 687.776 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod22' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod22' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod22'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.411 seconds; current allocated memory: 688.722 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod23' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod23' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod23'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.474 seconds; current allocated memory: 689.668 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod24' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod24' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod24'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.492 seconds; current allocated memory: 690.610 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod25' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod25' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod25'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.504 seconds; current allocated memory: 691.557 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod26' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod26' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod26'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.478 seconds; current allocated memory: 692.475 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod27' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod27' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod27'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.473 seconds; current allocated memory: 693.396 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod28' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod28' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod28'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.486 seconds; current allocated memory: 694.403 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod29' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod29' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod29'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.489 seconds; current allocated memory: 695.324 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod30' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod30' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod30'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.471 seconds; current allocated memory: 696.275 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod31' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod31' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod31'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.487 seconds; current allocated memory: 697.213 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod32' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod32' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod32'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.519 seconds; current allocated memory: 698.136 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod33' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod33' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod33'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.504 seconds; current allocated memory: 699.147 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1_Pipeline_prod34' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'hwmm_layer1_Pipeline_prod34' pipeline 'prod' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1_Pipeline_prod34'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.462 seconds; current allocated memory: 700.073 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hwmm_layer1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hwmm_layer1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.462 seconds; current allocated memory: 704.193 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_loop1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'nn_inference_Pipeline_loop1' pipeline 'loop1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_loop1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.936 seconds; current allocated memory: 706.711 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_col' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'nn_inference_Pipeline_col' pipeline 'col' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'nn_inference_Pipeline_col' is 13699 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 32 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 32 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_col'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.783 seconds; current allocated memory: 717.354 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_loop11' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'nn_inference_Pipeline_loop11' pipeline 'loop1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_loop11'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.088 seconds; current allocated memory: 721.341 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_col2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'nn_inference_Pipeline_col2' pipeline 'col' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'nn_inference_Pipeline_col2' is 6963 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 16 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_col2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.651 seconds; current allocated memory: 725.901 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference_Pipeline_loop13' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'nn_inference_Pipeline_loop13' pipeline 'loop1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference_Pipeline_loop13'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.743 seconds; current allocated memory: 728.423 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'nn_inference' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'nn_inference/input_img' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'nn_inference' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_5_full_dsp_1': 32 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 32 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'nn_inference'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.66 seconds; current allocated memory: 733.913 MB.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod_layer1_weights_0' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod4_layer1_weights_1' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod5_layer1_weights_2' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod6_layer1_weights_3' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod7_layer1_weights_4' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod8_layer1_weights_5' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod9_layer1_weights_6' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod10_layer1_weights_7' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod11_layer1_weights_8' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod12_layer1_weights_9' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod13_layer1_weights_10' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod14_layer1_weights_11' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod15_layer1_weights_12' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod16_layer1_weights_13' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod17_layer1_weights_14' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod18_layer1_weights_15' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod19_layer1_weights_16' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod20_layer1_weights_17' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod21_layer1_weights_18' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod22_layer1_weights_19' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod23_layer1_weights_20' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod24_layer1_weights_21' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod25_layer1_weights_22' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod26_layer1_weights_23' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod27_layer1_weights_24' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod28_layer1_weights_25' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod29_layer1_weights_26' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod30_layer1_weights_27' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod31_layer1_weights_28' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod32_layer1_weights_29' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod33_layer1_weights_30' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_hwmm_layer1_Pipeline_prod34_layer1_weights_31' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_0' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_1' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_2' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_3' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_4' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_5' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_6' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_7' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_8' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_9' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_10' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_11' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_12' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_13' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_14' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_15' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_16' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_17' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_18' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_19' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_20' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_21' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_22' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_23' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_24' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_25' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_26' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_27' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_28' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_29' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_30' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col_layer2_weights_31' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_0' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_1' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_2' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_3' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_4' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_5' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_6' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_7' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_8' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_9' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_10' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_11' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_12' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_13' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_14' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'nn_inference_nn_inference_Pipeline_col2_layer3_weights_15' using auto ROMs.
+INFO: [RTMG 210-278] Implementing memory 'nn_inference_temp_output_0_ram (RAM)' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'nn_inference_temp_output2_0_ram (RAM)' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'nn_inference_temp_output3_0_ram (RAM)' using auto RAMs.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 8 seconds. CPU system time: 1 seconds. Elapsed time: 16.452 seconds; current allocated memory: 738.890 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 2.461 seconds; current allocated memory: 746.858 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for nn_inference.
+INFO: [VLOG 209-307] Generating Verilog RTL for nn_inference.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 137.82 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 43 seconds. CPU system time: 2 seconds. Elapsed time: 87.448 seconds; current allocated memory: 746.844 MB.
+INFO: [HLS 200-112] Total CPU user time: 44 seconds. Total CPU system time: 3 seconds. Total elapsed time: 89.627 seconds; peak allocated memory: 1.098 GB.
